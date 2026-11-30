@@ -1,0 +1,15 @@
+# OS / editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+
+# local logs & caches
+*.log
+__pycache__/
+node_modules/
+.venv/
+venv/
+
+# skill runtime state (hallmark writes draw history here)
+.hallmark/log.json
