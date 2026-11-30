@@ -51,6 +51,14 @@ cmd /c mklink /J "%USERPROFILE%\.dsh\skills" "D:\Apps\agent-skills\skills"
 
 > 目录会被 agent 框架监视，改完即热加载，不需要重启。
 
+### 本机现状（2026-11-30 起）
+
+`~/.dsh/skills` 仍是真实目录，里面 21 个**子目录各自**是指向本仓库 `skills\<name>` 的目录联接（junction）。之所以不是整目录联接：DSH 的 skill 监视器占着 `~/.dsh/skills` 这个根目录，整目录替换会被系统拒绝（`对路径 … 的访问被拒绝`），而子目录可以正常改名、联接。
+
+效果一样：在 `~/.dsh/skills\<skill>\...` 里改文件，改的就是仓库里那份；`git -C D:\Apps\agent-skills status` 直接看到改动。
+
+登记簿只在仓库里保留一份：`skills\SKILLS-REGISTRY.md`（DSH 根目录不再放第二份，避免两边不同步）。
+
 ## 新增一个 skill
 
 1. 建目录 `skills/<skill-name>/`，放入 `SKILL.md` 与所需资源。
